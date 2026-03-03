@@ -6,17 +6,25 @@
   "scripts": {
     "dev": "tsx watch src/main.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/main.js"
+    "start": "node dist/main.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate:dev": "prisma migrate dev",
+    "prisma:seed": "prisma db seed",
+    "prisma:studio": "prisma studio"
   },
   "dependencies": {
     "@nestjs/common": "11.1.14",
     "@nestjs/config": "3.2.0",
     "@nestjs/core": "11.1.14",
     "@nestjs/platform-fastify": "11.1.14",
+    "@prisma/adapter-pg": "7.0.0",
+    "@prisma/client": "7.0.0",
+    "pg": "8.16.3",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.1"
   },
   "devDependencies": {
+    "prisma": "7.0.0",
     "tsx": "4.21.0"
   }
 }

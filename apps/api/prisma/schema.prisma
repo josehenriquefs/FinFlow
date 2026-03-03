@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EntityType {
+  PERSONAL
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+  CASH
+  CREDIT_CARD
+}
+
+enum CategoryKind {
+  EXPENSE
+  INCOME
+  TRANSFER
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  TRANSFER
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  fullName  String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deletedAt DateTime?
+  entities  Entity[]
+
+  @@index([deletedAt])
+}
+
+model Entity {
+  id           String        @id @default(uuid())
+  userId       String
+  type         EntityType    @default(PERSONAL)
+  name         String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+  user         User          @relation(fields: [userId], references: [id])
+  accounts     Account[]
+  categories   Category[]
+  transactions Transaction[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@index([deletedAt])
+}
+
+model Account {
+  id           String        @id @default(uuid())
+  entityId     String
+  name         String
+  type         AccountType
+  currencyCode String        @db.Char(3)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+  entity       Entity        @relation(fields: [entityId], references: [id])
+  transactions Transaction[]
+
+  @@unique([entityId, name])
+  @@index([entityId])
+  @@index([currencyCode])
+  @@index([deletedAt])
+}
+
+model Category {
+  id           String        @id @default(uuid())
+  entityId     String
+  parentId     String?
+  name         String
+  kind         CategoryKind
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  deletedAt    DateTime?
+  entity       Entity        @relation(fields: [entityId], references: [id])
+  parent       Category?     @relation("CategoryToChildren", fields: [parentId], references: [id])
+  children     Category[]    @relation("CategoryToChildren")
+  transactions Transaction[]
+
+  @@unique([entityId, name])
+  @@index([entityId])
+  @@index([parentId])
+  @@index([deletedAt])
+}
+
+model Transaction {
+  id          String          @id @default(uuid())
+  entityId    String
+  accountId   String
+  categoryId  String?
+  type        TransactionType
+  amount      Decimal         @db.Decimal(14, 2)
+  occurredAt  DateTime
+  description String?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  deletedAt   DateTime?
+  entity      Entity          @relation(fields: [entityId], references: [id])
+  account     Account         @relation(fields: [accountId], references: [id])
+  category    Category?       @relation(fields: [categoryId], references: [id])
+
+  @@index([entityId])
+  @@index([accountId])
+  @@index([categoryId])
+  @@index([occurredAt])
+  @@index([entityId, occurredAt])
+  @@index([deletedAt])
+}
