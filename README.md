@@ -15,11 +15,13 @@ Provide clarity over personal finances through structured accounts, hierarchical
 Monorepo powered by Turborepo + Bun.
 
 ### Apps
+
 - `api` → NestJS + Fastify + Prisma
 - `web` → Next.js
 - `mobile` → React Native (Expo)
 
 ### Packages
+
 - `ui`
 - `types`
 - `config`
@@ -53,12 +55,14 @@ Monorepo powered by Turborepo + Bun.
 ## 📦 Tech Stack
 
 Backend:
+
 - NestJS
 - Fastify
 - Prisma
 - PostgreSQL
 
 Frontend:
+
 - Next.js
 - React Native
 - TanStack Query

@@ -1,16 +1,25 @@
 {
   "name": "finflow",
-  "module": "index.ts",
-  "type": "module",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest",
-    "turbo": "^2.8.12"
+  "type": "module",
+  "packageManager": "bun@1.2.19",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "inovatecjp lint --stack=node",
+    "lint:fix": "inovatecjp lint:fix --stack=node",
+    "format": "inovatecjp format",
+    "format:check": "inovatecjp format:check"
   },
-  "peerDependencies": {
-    "typescript": "^5"
+  "devDependencies": {
+    "@inovatecjp/eslint-config": "latest",
+    "typescript": "5.8.2",
+    "turbo": "2.8.12"
   },
   "dependencies": {
-    "@nestjs/platform-fastify": "^11.1.14"
   }
 }

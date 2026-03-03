@@ -101,7 +101,7 @@ Accent: #FF6B35
 Background: #FFFFFF  
 Background Alt: #F8F9FA  
 Text Primary: #222831  
-Text Secondary: #6D7F9B  
+Text Secondary: #6D7F9B
 
 ### Typography
 

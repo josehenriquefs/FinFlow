@@ -1,4 +1,5 @@
 # 📘 FINFLOW — DOMAIN DOCUMENT
+
 ## 🎯 Domain Objective
 
 Enable structured financial organization based on:
@@ -12,11 +13,13 @@ Enable structured financial organization based on:
 - Rich transactions
 
 - Future projection
+
 ##
 
 ### 🧩 Main Entities
 
 ##
+
 👤 User
 
 Responsible only for authentication and access.
@@ -67,7 +70,7 @@ Types:
 Rules:
 
 - Belongs to an Entity
-- 
+-
 - Has balance
 
 - Receives transactions
@@ -97,7 +100,6 @@ Rules:
 💸 Transaction
 
 Represents a financial movement.
-
 
 Types:
 
